@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Следы — помощь животным</title>
+<style>
+:root{--green:#174b3b;--green2:#245d49;--lime:#c8f05a;--ink:#203229;--muted:#758279;--line:#e7ece6;--soft:#f4f7f2;--cream:#fbfcfa;--orange:#d98e59;--shadow:0 10px 28px rgba(27,65,46,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#edf1ec;color:var(--ink);font:14px/1.45 Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.phone{width:402px;height:min(890px,calc(100vh - 28px));min-height:650px;background:#fff;border-radius:30px;box-shadow:0 16px 54px rgba(20,54,38,.14);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:27px;flex:none;padding:6px 20px 0;font-size:10px;font-weight:700;display:flex;justify-content:space-between;background:#fff;color:#2d3f34}
+.head{height:57px;flex:none;display:flex;align-items:center;gap:11px;padding:0 18px;background:#fff;border-bottom:1px solid #f1f3f0}
+.head h1{font-size:17px;color:var(--green);margin:0;font-weight:750;flex:1}
+.logo{width:29px;height:29px;object-fit:contain}
+.back{width:32px;height:32px;border:0;border-radius:50%;background:var(--soft);color:var(--green);font-size:20px;display:none}
+main{flex:1;overflow:auto;background:#fff;padding:0 17px 24px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.nav{height:68px;flex:none;display:flex;align-items:stretch;justify-content:space-around;border-top:1px solid var(--line);background:#fff;padding:5px 5px 6px}
+.nav button{width:20%;height:100%;min-width:0;border:0;background:none;color:#89958d;font-size:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:0 2px}
+.nav .ico{font-size:20px;line-height:21px}
+.nav button.active{color:var(--green);font-weight:750}
+.nav .add{color:var(--green);font-weight:750}
+.nav .add .ico{height:32px;width:32px;background:var(--lime);border-radius:11px;display:grid;place-items:center;font-size:22px}
+.eyebrow{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#839087;font-weight:700}
+.hero{margin:14px 0 17px;min-height:166px;border-radius:18px;overflow:hidden;position:relative;background:#e8f0e6;display:flex;align-items:stretch;box-shadow:var(--shadow)}
+.hero-copy{width:57%;padding:17px 0 15px 16px;z-index:1}
+.hero h2{font-size:21px;line-height:1.15;color:var(--green);margin:7px 0 7px;letter-spacing:-.4px}
+.hero p{font-size:11px;color:#516258;margin:0 0 13px;max-width:185px}
+.hero img{position:absolute;right:0;bottom:0;height:100%;width:48%;object-fit:cover;object-position:center;border-radius:48% 0 0 0}
+.btn{border:0;border-radius:11px;background:var(--lime);color:var(--green);font-size:12px;font-weight:750;padding:12px 15px;min-height:42px}
+.btn.small{min-height:34px;padding:8px 11px;font-size:10px}
+.btn.full{width:100%;margin-top:12px}
+.btn.outline{background:#fff;border:1px solid #dfe7df;color:var(--green)}
+.btn.green{background:var(--green);color:white}
+.search-wrap{position:relative;margin:0 0 10px}
+.search-icon{position:absolute;left:13px;top:10px;color:#839087;font-size:15px}
+.search{width:100%;height:41px;border:1px solid #edf1ec;border-radius:12px;background:#f7f9f6;padding:0 13px 0 36px;font:12px Arial;color:var(--ink);outline:none}
+.search:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#9cbd9b;background:#fff}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 6px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid #e8eee7;border-radius:22px;padding:7px 13px;font-size:10px;background:#fff;color:#5e6b62}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.section{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 10px;min-height:20px}
+.section h2{font-size:15px;margin:0;color:#25382d}
+.section .sub{font-size:10px}
+.text-link{border:0;background:none;color:var(--green);font-size:10px;font-weight:700;padding:4px 0}
+.pet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
+.pet-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-width:0;box-shadow:0 3px 12px rgba(27,65,46,.035);cursor:pointer}
+.pet-photo{height:129px;position:relative;background:#eef2ed}
+.pet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fav{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:#ffffffed;color:var(--green);font-size:17px;box-shadow:0 2px 8px #0001}
+.pet-info{padding:9px 10px 10px}
+.pet-name{font-size:13px;font-weight:750;color:#25382d}
+.pet-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.pet-place{font-size:10px;color:#647268;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:9px;border-radius:12px;padding:4px 8px;background:#eff6e8;color:#55744f;display:inline-block;margin-top:7px}
+.tag.lost{background:#fff1e8;color:#9c5e33}.tag.found{background:#eaf3fb;color:#466d8c}
+.banner-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.mini-banner{border:1px solid var(--line);border-radius:14px;background:#fbfcfa;overflow:hidden;display:flex;min-height:88px;align-items:center;gap:8px;padding:8px}
+.mini-banner img{width:62px;height:68px;object-fit:cover;border-radius:10px}
+.mini-banner strong{display:block;font-size:11px;line-height:1.25;color:var(--green)}
+.mini-banner span{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.mini-banner button{border:0;background:none;color:var(--green);font-size:10px;font-weight:700;padding:4px 0 0}
+.shelter-card{border:1px solid var(--line);border-radius:15px;overflow:hidden;display:grid;grid-template-columns:116px 1fr;margin:0 0 12px;background:white}
+.shelter-card img{height:116px;width:116px;object-fit:cover}
+.shelter-info{padding:11px 10px}
+.shelter-info strong{font-size:12px;color:var(--green)}
+.shelter-info p{font-size:10px;color:var(--muted);margin:5px 0 8px}
+.panel{background:#f2f7ed;border-radius:13px;padding:12px;margin:10px 0;font-size:11px;color:#43594a}
+.field{margin:12px 0}
+.field label{display:block;color:#66746a;font-size:10px;font-weight:700;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #e7ece6;border-radius:10px;padding:11px;font:12px Arial;background:#f8faf7;outline:none;color:var(--ink)}
+.field textarea{height:78px;resize:vertical}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 14px}
+.type-option{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 5px;font-size:10px;color:#5b6b60;font-weight:700}
+.type-option.active{border-color:var(--green);background:#eff6eb;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.photo-picker{border:1.5px dashed #b6c8b7;border-radius:13px;background:#f8fbf6;padding:13px;text-align:center;margin:10px 0}
+.photo-picker .plus{font-size:23px;color:var(--green);line-height:1}
+.photo-picker strong{display:block;font-size:11px;color:var(--green);margin:5px 0 2px}
+.photo-picker span{font-size:9px;color:var(--muted)}
+.photo-picker input{display:block;width:100%;margin-top:10px;font-size:10px;color:#627167}
+.preview-row{display:flex;gap:7px;overflow:auto;margin-top:10px}
+.preview-row img{width:64px;height:64px;object-fit:cover;border-radius:9px}
+.detail-hero{height:260px;position:relative;border-radius:16px;overflow:hidden;margin:13px 0 12px;background:#eef2ed}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero .fav{width:36px;height:36px;right:12px;top:12px}
+.detail-thumbs{display:flex;gap:8px;overflow:auto;margin:8px 0 13px}
+.detail-thumbs img{width:76px;height:66px;object-fit:cover;border-radius:9px}
+.detail-title{font-size:19px;color:var(--green);font-weight:800}
+.detail-desc{font-size:12px;line-height:1.6;color:#5b695f;margin:10px 0}
+.info-line{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;color:#4f6055}
+.info-line b{color:#2d4034}
+.item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;min-width:0}
+.item img{width:66px;height:62px;flex:none;border-radius:10px;object-fit:cover}
+.item .meta{flex:1;min-width:0}
+.item .title{font-size:12px;font-weight:750;color:#293d31}
+.item .sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.item-action{border:0;background:var(--soft);color:var(--green);border-radius:9px;padding:8px 9px;font-size:10px;font-weight:700}
+.profile-top{display:flex;align-items:center;gap:12px;padding:17px 0}
+.avatar{height:54px;width:54px;border-radius:50%;object-fit:cover}
+.menu-list{border-top:1px solid var(--line);margin-top:10px}
+.menu-row{display:flex;align-items:center;gap:12px;padding:13px 3px;border-bottom:1px solid var(--line);background:#fff;width:100%;text-align:left;border-left:0;border-right:0;border-top:0}
+.menu-icon{width:30px;height:30px;border-radius:9px;background:#f1f6ee;display:grid;place-items:center;color:var(--green);font-size:15px;flex:none}
+.menu-row strong{font-size:12px;color:#2d4034;flex:1}
+.chevron{font-size:17px;color:#91a096}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.switch{width:43px;height:24px;border:0;border-radius:15px;background:#d9e0d9;padding:3px;text-align:left}
+.switch i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .15s}
+.switch.on{background:var(--green)}.switch.on i{transform:translateX(19px)}
+.empty{text-align:center;padding:40px 18px;color:var(--muted);font-size:11px}
+.empty .empty-icon{font-size:30px;color:#a6b6a8;margin-bottom:8px}
+.empty strong{display:block;color:var(--green);font-size:13px;margin-bottom:4px}
+.toast{position:absolute;bottom:76px;left:15px;right:15px;background:var(--green);color:white;padding:11px 13px;border-radius:11px;text-align:center;font-size:11px;display:none;box-shadow:var(--shadow);z-index:10}
+.note{font-size:9px;line-height:1.45;color:#8b968e;margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;list-style:none;font-size:11px;font-weight:700;color:#2d4034}
+details summary::-webkit-details-marker{display:none}
+details p{font-size:10px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+@media(max-width:500px){body{background:#fff}.stage{padding:0}.phone{width:100%;height:100dvh;min-height:600px;border-radius:0;box-shadow:none}}
+@media(min-width:501px){.phone{height:min(890px,calc(100vh - 28px))}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone">
+<div class="status"><span>9:41</span><span>◔ ◔ ▰</span></div>
+<header class="head"><button class="back" id="backBtn" type="button" onclick="goBack()">‹</button><img class="logo" src="assets/logo.png" alt="Логотип Следы"><h1 id="heading">Следы</h1></header>
+<main id="screen"></main>
+<nav class="nav" aria-label="Основная навигация">
+<button data-tab="home" onclick="tab('home')"><span class="ico">⌂</span>Главная</button>
+<button data-tab="favorites" onclick="tab('favorites')"><span class="ico">♡</span>Избранное</button>
+<button data-tab="add" class="add" onclick="tab('add')"><span class="ico">+</span>Добавить</button>
+<button data-tab="alerts" onclick="tab('alerts')"><span class="ico">♧</span>Уведомления</button>
+<button data-tab="profile" onclick="tab('profile')"><span class="ico">♙</span>Профиль</button>
+</nav><div class="toast" id="toast" role="status"></div>
+</div></div>
+<script>
+const A='assets/';
+const seedPets=[
+{id:1,n:'Рэй',kind:'Собака',age:'2 года',city:'Санкт-Петербург',place:'Приют «Друг»',img:'dog_ray.png',desc:'Дружелюбный и активный пёс. Любит прогулки, людей и внимание. Ищет заботливую семью.',photos:['dog_ray.png','dog_help.png','shelter.png']},
+{id:2,n:'Мия',kind:'Кошка',age:'8 месяцев',city:'Санкт-Петербург',place:'На передержке',img:'cat_gray.png',desc:'Любознательная малышка, которой нужен тёплый дом. Спокойно относится к людям и любит наблюдать за происходящим из окна.',photos:['cat_gray.png','cat_home.png','cat_white.png']},
+{id:3,n:'Бакс',kind:'Собака',age:'4 года',city:'Санкт-Петербург',place:'Приют «Друг»',img:'dog_autumn.png',desc:'Спокойный и преданный друг. Хорошо ходит на поводке, любит долгие прогулки и внимание.',photos:['dog_autumn.png','dog_shepherd.png','dog_help.png']},
+{id:4,n:'Рыжик',kind:'Кот',age:'1 год',city:'Санкт-Петербург',place:'На передержке',img:'cat_ginger.png',desc:'Ласковый кот, любит уют и спокойную обстановку. Будет рад стать домашним любимцем.',photos:['cat_ginger.png','cat_home.png','cat_white.png']},
+{id:5,n:'Снежок',kind:'Собака',age:'3 года',city:'Санкт-Петербург',place:'Приют «Лапа»',img:'dog_white.png',desc:'Нежный и контактный пёс, который ищет ответственную семью.',photos:['dog_white.png','dog_ray.png']},
+{id:6,n:'Луна',kind:'Кошка',age:'2 года',city:'Санкт-Петербург',place:'На передержке',img:'cat_white.png',desc:'Тихая кошечка с выразительными глазами. Любит внимание и тёплые места.',photos:['cat_white.png','cat_gray.png','cat_home.png']}
+];
+const seedNotices=[
+{id:101,type:'Потерялся',n:'Бим',kind:'Собака',age:'5 лет',city:'Санкт-Петербург',place:'Петроградский район',img:'dog_black.png',desc:'Небольшая собака, пропала возле парка. Может быть напугана.',photos:['dog_black.png','dog_shepherd.png']},
+{id:102,type:'Найден',n:'Котёнок',kind:'Кошка',age:'около 4 месяцев',city:'Санкт-Петербург',place:'Выборгский район',img:'cat_shelter.png',desc:'Найден котёнок. Ищем хозяев или временную передержку.',photos:['cat_shelter.png','cat_gray.png']},
+{id:103,type:'Потерялся',n:'Лаки',kind:'Собака',age:'3 года',city:'Санкт-Петербург',place:'Московский район',img:'dog_shepherd.png',desc:'Пожалуйста, помогите найти собаку. Есть ошейник.',photos:['dog_shepherd.png','dog_help.png']}
+];
+const shelters=[{id:'s1',name:'Приют «Друг»',city:'Санкт-Петербург',address:'ул. Добрая, 12',desc:'Помогаем бездомным животным: лечение, уход, социализация и поиск ответственных хозяев.',img:'shelter.png',photos:['shelter.png','cat_shelter.png','dog_help.png']}];
+const load=(k,f)=>{try{const v=JSON.parse(localStorage.getItem('sledy_'+k));return v===null?f:v}catch{return f}};
+const save=(k,v)=>{try{localStorage.setItem('sledy_'+k,JSON.stringify(v))}catch{}};
+let userPets=load('userPets',[]),userNotices=load('userNotices',[]),favs=new Set(load('favs',[2])),shelterFavs=new Set(load('shelterFavs',[]));
+let alerts=load('alerts',[{title:'Добро пожаловать в «Следы»',text:'Здесь вы можете помочь питомцам найти дом и помочь потерявшимся животным вернуться к хозяевам.',date:'Сегодня',petId:1}]);
+let page='home',rootTab='home',stack=[],selectedId=1,selectedNoticeId=101,selectedPhotos=[],postType='Ищет дом',homeKind='Все',homeQuery='',noticeFilter='Все',noticeQuery='',favoriteMode='Животные',notificationsOn=true,contactContext='команде проекта';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function allPets(){return [...userPets.filter(p=>p.type==='Ищет дом'),...seedPets]}
+function allNotices(){return [...userNotices,...seedNotices]}
+function imageSrc(v){return String(v||'').startsWith('data:image')?v:A+v}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>e.style.display='none',2200)}
+function tab(p){page=p;rootTab=p;stack=[];if(p==='add'){selectedPhotos=[];postType='Ищет дом'}render()}
+function openPage(p){stack.push({page,rootTab});page=p;render()}
+function goBack(){if(stack.length){const x=stack.pop();page=x.page;rootTab=x.rootTab;render()}else tab('home')}
+function titleFor(){return ({home:'Следы',favorites:'Избранное',add:'Новое объявление',alerts:'Уведомления',profile:'Профиль',detail:'О питомце',noticeDetail:'Объявление',shelter:'Приют «Друг»',results:'Потерянные и найденные',myads:'Мои объявления',support:'Поддержка',settings:'Настройки',about:'О приложении',contact:'Связаться с куратором'})[page]||'Следы'}
+function render(){const head=$('#heading');head.textContent=titleFor();$('#backBtn').style.display=stack.length?'block':'none';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===rootTab));$('#screen').innerHTML=views[page]?views[page]():`<div class="empty">Раздел не найден</div>`;if(page==='home')updateHomeCards();if(page==='results')updateNoticeList()}
+function petCard(p){return `<article class="pet-card" onclick="showPet(${Number(p.id)})"><div class="pet-photo"><img loading="lazy" src="${imageSrc(p.photos?.[0]||p.img)}" alt="Фото: ${esc(p.n)}"><button class="fav" type="button" aria-label="Добавить в избранное" onclick="event.stopPropagation();toggleFav(${Number(p.id)})">${favs.has(p.id)?'♥':'♡'}</button></div><div class="pet-info"><div class="pet-name">${esc(p.n)}</div><div class="pet-meta">${esc(p.kind)} · ${esc(p.age)}</div><div class="pet-place">${esc(p.place||p.city)}</div><span class="tag">Ищет дом</span></div></article>`}
+function noticeItem(n){return `<div class="item" onclick="showNotice(${Number(n.id)})"><img loading="lazy" src="${imageSrc(n.photos?.[0]||n.img)}" alt="Фото: ${esc(n.n)}"><div class="meta"><div class="title">${esc(n.n)} · ${esc(n.type)}</div><div class="sub">${esc(n.kind)} · ${esc(n.city)}</div><div class="sub">${esc(n.place)}</div><span class="tag ${n.type==='Потерялся'?'lost':'found'}">${esc(n.type)}</span></div><span class="chevron">›</span></div>`}
+function updateHomeCards(){const pets=allPets().filter(p=>(homeKind==='Все'||(homeKind==='Собаки'?p.kind==='Собака':p.kind!=='Собака'))&&`${p.n} ${p.kind} ${p.place} ${p.desc}`.toLowerCase().includes(homeQuery.toLowerCase()));const target=$('#homeCards');if(target)target.innerHTML=pets.length?pets.slice(0,6).map(petCard).join(''):`<div class="empty" style="grid-column:1/-1">По вашему запросу ничего не найдено</div>`;const count=$('#homeCount');if(count)count.textContent=`${pets.length} питомцев`;document.querySelectorAll('[data-home-filter]').forEach(b=>b.classList.toggle('on',b.dataset.homeFilter===homeKind))}
+function updateNoticeList(){const all=allNotices().filter(n=>(noticeFilter==='Все'||n.type===noticeFilter)&&`${n.n} ${n.kind} ${n.city} ${n.place} ${n.desc}`.toLowerCase().includes(noticeQuery.toLowerCase()));const target=$('#noticeList');if(target)target.innerHTML=all.length?all.map(noticeItem).join(''):`<div class="empty"><div class="empty-icon">⌕</div><strong>Объявлений не найдено</strong>Измените фильтр или поисковый запрос</div>`;const count=$('#noticeCount');if(count)count.textContent=`${all.length} объявления`;document.querySelectorAll('[data-notice-filter]').forEach(b=>b.classList.toggle('on',b.dataset.noticeFilter===noticeFilter))}
+const views={
+home:()=>`<section class="hero"><div class="hero-copy"><div class="eyebrow">Друзья ждут</div><h2>Подарите дом<br>тому, кто ждёт</h2><p>Познакомьтесь с питомцами и найдите своего друга</p><button class="btn small" onclick="document.getElementById('petsSection').scrollIntoView({behavior:'smooth'})">Выбрать питомца</button></div><img src="${A}dog_ray.png" alt="Собака, которая ищет дом"></section>
+<div class="search-wrap"><span class="search-icon">⌕</span><input class="search" aria-label="Поиск питомца" placeholder="Кличка, вид животного или приют" value="${esc(homeQuery)}" oninput="homeQuery=this.value;updateHomeCards()"></div>
+<div class="filters"><button class="chip ${homeKind==='Все'?'on':''}" data-home-filter="Все" onclick="homeKind='Все';updateHomeCards()">Все</button><button class="chip ${homeKind==='Собаки'?'on':''}" data-home-filter="Собаки" onclick="homeKind='Собаки';updateHomeCards()">Собаки</button><button class="chip ${homeKind==='Кошки'?'on':''}" data-home-filter="Кошки" onclick="homeKind='Кошки';updateHomeCards()">Кошки</button></div>
+<div class="section" id="petsSection"><h2>Питомцы ищут дом</h2><span class="sub" id="homeCount"></span></div><div class="pet-grid" id="homeCards"></div>
+<div class="section"><h2>Нужна помощь?</h2></div><div class="banner-row"><div class="mini-banner"><img src="${A}dog_black.png" alt="Потерявшаяся собака"><div><strong>Потерялся питомец?</strong><span>Посмотрите объявления</span><button onclick="openResults('Потерялся')">Искать →</button></div></div><div class="mini-banner"><img src="${A}cat_shelter.png" alt="Найденная кошка"><div><strong>Нашли животное?</strong><span>Помогите найти дом</span><button onclick="tab('add');postType='Найден';render()">Сообщить →</button></div></div></div>
+<div class="section"><h2>Приют рядом</h2><button class="text-link" onclick="openPage('shelter')">Подробнее →</button></div><div class="shelter-card" onclick="openPage('shelter')"><img src="${A}shelter.png" alt="Приют «Друг»"><div class="shelter-info"><strong>Приют «Друг»</strong><p>Забота, лечение и поиск семьи для животных</p><span class="tag">Санкт-Петербург</span></div></div>`,
+favorites:()=>{const p=allPets().filter(x=>favs.has(x.id));return `<div class="filters" style="margin-top:14px"><button class="chip ${favoriteMode==='Животные'?'on':''}" onclick="favoriteMode='Животные';render()">Животные</button><button class="chip ${favoriteMode==='Приюты'?'on':''}" onclick="favoriteMode='Приюты';render()">Приюты</button></div>${favoriteMode==='Животные'?(p.length?`<div class="section"><h2>Сохранённые питомцы</h2><span class="sub">${p.length}</span></div><div class="pet-grid">${p.map(petCard).join('')}</div>`:`<div class="empty"><div class="empty-icon">♡</div><strong>Пока нет избранных питомцев</strong>Нажмите на сердечко в карточке, чтобы сохранить понравившегося</div>`): (shelterFavs.has('s1')?`<div class="section"><h2>Сохранённые приюты</h2></div><div class="shelter-card" onclick="openPage('shelter')"><img src="${A}shelter.png" alt="Приют «Друг»"><div class="shelter-info"><strong>Приют «Друг»</strong><p>Санкт-Петербург · помощь животным</p><span class="tag">В избранном</span></div></div>`:`<div class="empty"><div class="empty-icon">♡</div><strong>Пока нет избранных приютов</strong>Сохраните приют на его странице</div>`)}`},
+add:()=>`<div class="section" style="margin-top:15px"><h2>Что хотите опубликовать?</h2></div><div class="type-grid">${['Ищет дом','Потерялся','Найден'].map(t=>`<button type="button" class="type-option ${postType===t?'active':''}" onclick="postType='${t}';render()">${t}</button>`).join('')}</div><div class="panel">${postType==='Ищет дом'?'Расскажите о питомце, которому нужна семья.':postType==='Потерялся'?'Укажите приметы и место, где питомца видели в последний раз.':'Опишите найденное животное и место, где вы его обнаружили.'}</div>
+<form onsubmit="publish(event)"><div class="field"><label>Кличка или короткое название *</label><input id="postName" required maxlength="45" placeholder="${postType==='Потерялся'?'Например, Бим':postType==='Найден'?'Например, Рыжий кот':'Имя питомца'}"></div>
+<div class="field"><label>Вид животного *</label><select id="postKind"><option>Собака</option><option>Кошка</option><option>Другое</option></select></div>
+<div class="field"><label>Возраст</label><input id="postAge" placeholder="Например, 2 года"></div>
+<div class="field"><label>Город *</label><input id="postCity" required value="Санкт-Петербург"></div>
+<div class="field"><label>${postType==='Ищет дом'?'Приют или место нахождения':'Район / место'} *</label><input id="postPlace" required placeholder="${postType==='Ищет дом'?'Название приюта или района':'Где видели животное?'}"></div>
+<div class="field"><label>Описание и особые приметы *</label><textarea id="postDesc" required maxlength="700" placeholder="Окрас, характер, ошейник, обстоятельства..."></textarea></div>
+<div class="photo-picker"><div class="plus">＋</div><strong>Добавьте фотографии</strong><span>До 5 снимков. Фотографии помогут быстрее узнать питомца.</span><input id="postPhotos" type="file" accept="image/*" multiple onchange="readPhotos(this.files)"><div class="preview-row" id="photoPreview">${selectedPhotos.map(x=>`<img src="${x}" alt="Выбранное фото">`).join('')}</div></div>
+<button class="btn full" type="submit">Опубликовать объявление</button><div class="note">Это демонстрационный прототип: объявление сохранится в этом браузере, но не отправится на реальный сервер.</div></form>`,
+alerts:()=>`<div class="section" style="margin-top:16px"><h2>Последние уведомления</h2><button class="text-link" onclick="clearAlerts()">Очистить</button></div>${alerts.length?alerts.map((a,i)=>`<div class="item" ${a.petId?`role="button" tabindex="0" onclick="showPet(${Number(a.petId)})"`:''}><img src="${A}${a.img||'logo.png'}" alt=""><div class="meta"><div class="title">${esc(a.title)}</div><div class="sub">${esc(a.text)}</div><div class="sub">${esc(a.date||'Недавно')}</div></div></div>`).join(''):`<div class="empty"><div class="empty-icon">♧</div><strong>Новых уведомлений нет</strong>Здесь появятся ответы и обновления по вашим объявлениям</div>`}`,
+profile:()=>`<div class="profile-top"><img class="avatar" src="${A}profile.png" alt="Фото профиля"><div><div class="pet-name" style="font-size:15px">Анна Смирнова</div><div class="pet-meta">Участник сообщества «Следы»</div></div></div><div class="panel"><b>Спасибо, что помогаете животным!</b><div style="font-size:10px;margin-top:4px">Каждое объявление и сохранённый питомец приближают встречу с домом.</div></div><div class="menu-list">
+<button class="menu-row" onclick="openPage('myads')"><span class="menu-icon">▤</span><strong>Мои объявления</strong><span class="chevron">›</span></button>
+<button class="menu-row" onclick="tab('favorites')"><span class="menu-icon">♡</span><strong>Избранное</strong><span class="chevron">›</span></button>
+<button class="menu-row" onclick="tab('alerts')"><span class="menu-icon">♧</span><strong>Уведомления</strong><span class="chevron">›</span></button>
+<button class="menu-row" onclick="openPage('support')"><span class="menu-icon">?</span><strong>Поддержка</strong><span class="chevron">›</span></button>
+<button class="menu-row" onclick="openPage('settings')"><span class="menu-icon">⚙</span><strong>Настройки</strong><span class="chevron">›</span></button>
+<button class="menu-row" onclick="openPage('about')"><span class="menu-icon">ⓘ</span><strong>О приложении</strong><span class="chevron">›</span></button></div>`,
+detail:()=>{const p=allPets().find(x=>x.id===selectedId)||seedPets[0];return `<div class="detail-hero"><img src="${imageSrc(p.photos?.[0]||p.img)}" alt="Фото ${esc(p.n)}"><button class="fav" onclick="toggleFav(${Number(p.id)});render()">${favs.has(p.id)?'♥':'♡'}</button></div><div class="detail-title">${esc(p.n)}</div><div class="pet-meta">${esc(p.kind)} · ${esc(p.age)} · ${esc(p.city)}</div><div class="detail-thumbs">${(p.photos||[p.img]).map(x=>`<img src="${imageSrc(x)}" alt="Фото питомца">`).join('')}</div><div class="section"><h2>О питомце</h2><span class="tag">Ищет дом</span></div><div class="detail-desc">${esc(p.desc)}</div><div class="info-line"><span>⌖</span><div><b>${esc(p.place)}</b><br>${esc(p.city)}</div></div><div class="info-line"><span>♡</span><div>Ищет заботливую и ответственную семью</div></div><button class="btn full" onclick="contactPet(${Number(p.id)})">Связаться с куратором</button>`},
+noticeDetail:()=>{const n=allNotices().find(x=>x.id===selectedNoticeId)||seedNotices[0];return `<div class="detail-hero"><img src="${imageSrc(n.photos?.[0]||n.img)}" alt="Фото ${esc(n.n)}"></div><span class="tag ${n.type==='Потерялся'?'lost':'found'}">${esc(n.type)}</span><div class="detail-title" style="margin-top:8px">${esc(n.n)}</div><div class="pet-meta">${esc(n.kind)} · ${esc(n.age)} · ${esc(n.city)}</div><div class="detail-thumbs">${(n.photos||[n.img]).map(x=>`<img src="${imageSrc(x)}" alt="Фото животного">`).join('')}</div><div class="section"><h2>Описание</h2></div><div class="detail-desc">${esc(n.desc)}</div><div class="info-line"><span>⌖</span><div><b>${esc(n.place)}</b><br>${esc(n.city)}</div></div><button class="btn full" onclick="contactNotice(${Number(n.id)})">Связаться по объявлению</button>`},
+results:()=>`<div class="section" style="margin-top:15px"><h2>Потерянные и найденные</h2><span class="sub" id="noticeCount"></span></div><div class="filters"><button class="chip ${noticeFilter==='Все'?'on':''}" data-notice-filter="Все" onclick="noticeFilter='Все';updateNoticeList()">Все</button><button class="chip ${noticeFilter==='Потерялся'?'on':''}" data-notice-filter="Потерялся" onclick="noticeFilter='Потерялся';updateNoticeList()">Потерялся</button><button class="chip ${noticeFilter==='Найден'?'on':''}" data-notice-filter="Найден" onclick="noticeFilter='Найден';updateNoticeList()">Найден</button></div><div class="search-wrap"><span class="search-icon">⌕</span><input class="search" placeholder="Кличка, город или район" value="${esc(noticeQuery)}" oninput="noticeQuery=this.value;updateNoticeList()"></div><div id="noticeList"></div><button class="btn full" onclick="tab('add');postType='Потерялся';render()">＋ Создать объявление</button>`,
+shelter:()=>`<div class="detail-hero"><img src="${A}shelter.png" alt="Приют «Друг»"></div><div class="row"><div><div class="detail-title">Приют «Друг»</div><div class="pet-meta">Санкт-Петербург · помощь животным</div></div><button class="fav" style="position:static" onclick="toggleShelter()">${shelterFavs.has('s1')?'♥':'♡'}</button></div><div class="detail-desc">${shelters[0].desc}</div><div class="info-line"><span>⌖</span><div><b>${shelters[0].address}</b><br>Санкт-Петербург</div></div><div class="detail-thumbs">${['shelter.png','cat_shelter.png','dog_help.png'].map(x=>`<img src="${A+x}" alt="Животные и приют">`).join('')}</div><div class="section"><h2>Питомцы приюта</h2></div><div class="pet-grid">${seedPets.filter(x=>x.place.includes('Друг')).map(petCard).join('')}</div><button class="btn outline full" onclick="contactShelter()">Задать вопрос приюту</button>`,
+myads:()=>{const my=userPets.concat(userNotices);return my.length?`<div class="section" style="margin-top:15px"><h2>Ваши объявления</h2><span class="sub">${my.length}</span></div>${my.map((p,i)=>`<div class="item"><img src="${imageSrc(p.photos?.[0]||p.img)}" alt=""><div class="meta"><div class="title">${esc(p.n)}</div><div class="sub">${esc(p.type)} · ${esc(p.city)}</div><span class="tag">${esc(p.status||'Опубликовано в прототипе')}</span></div><button class="item-action" onclick="removeMyAd(${Number(p.id)})">Удалить</button></div>`).join('')}<button class="btn full" onclick="tab('add')">＋ Добавить объявление</button>`:`<div class="empty"><div class="empty-icon">▤</div><strong>У вас пока нет объявлений</strong>Создайте объявление — оно появится в этом разделе</div><button class="btn full" onclick="tab('add')">＋ Создать объявление</button>`},
+contact:()=>`<div class="panel">Сообщение ${esc(contactContext)} будет сохранено в уведомлениях этого прототипа. Реальная отправка пока не подключена.</div><form onsubmit="sendContact(event)"><div class="field"><label>Ваше имя</label><input id="contactName" value="Анна" required></div><div class="field"><label>Телефон или e-mail для ответа</label><input id="contactWay" required placeholder="Как с вами связаться?"></div><div class="field"><label>Сообщение</label><textarea id="contactText" required placeholder="Здравствуйте! Хотела бы узнать подробнее..."></textarea></div><button class="btn full" type="submit">Отправить сообщение</button></form>`,
+support:()=>`<div class="panel"><b>Мы готовы помочь</b><div style="margin-top:4px">Выберите вопрос ниже или отправьте сообщение команде проекта.</div></div><button class="btn full" onclick="openPage('contact')">Написать в поддержку</button><div class="section"><h2>Частые вопросы</h2></div><details><summary>Как создать объявление?</summary><p>Нажмите «Добавить» в нижнем меню, выберите тип публикации, заполните описание и добавьте фотографии.</p></details><details><summary>Где найти свои объявления?</summary><p>Откройте «Профиль» → «Мои объявления». Там отображаются публикации, созданные в этом браузере.</p></details><details><summary>Как сохранить питомца?</summary><p>Нажмите на сердечко в карточке животного. Сохранённые карточки появятся в разделе «Избранное».</p></details>`,
+settings:()=>`<div class="section" style="margin-top:16px"><h2>Настройки приложения</h2></div><div class="switch-row"><span>Получать уведомления</span><button class="switch ${notificationsOn?'on':''}" onclick="notificationsOn=!notificationsOn;this.classList.toggle('on',notificationsOn);toast(notificationsOn?'Уведомления включены':'Уведомления выключены')" aria-label="Переключить уведомления"><i></i></button></div><div class="panel">Настройки демонстрационные и действуют только пока открыта эта версия прототипа.</div>`,
+about:()=>`<div style="text-align:center;padding:24px 12px"><img src="${A}logo.png" style="width:76px;height:76px;object-fit:contain" alt="Логотип Следы"><h2 style="color:var(--green);margin:5px">Следы</h2><div class="pet-meta">Помогаем животным найти дорогу домой</div></div><div class="panel">«Следы» объединяет людей, приюты и волонтёров, чтобы потерявшиеся животные быстрее возвращались домой, а питомцы находили любящую семью.</div><div class="section"><h2>О проекте</h2></div><div class="detail-desc">Здесь можно искать питомцев, сохранять понравившихся животных, публиковать объявления о потерявшихся и найденных животных и находить информацию о приютах.</div><div class="note">Демонстрационная версия интерфейса. Данные не передаются в реальные приюты и службы.</div>`
+};
+function showPet(id){selectedId=id;openPage('detail')}
+function showNotice(id){selectedNoticeId=id;openPage('noticeDetail')}
+function openResults(type='Все'){noticeFilter=type;noticeQuery='';openPage('results');updateNoticeList()}
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);save('favs',[...favs]);const added=favs.has(id);render();toast(added?'Добавлено в избранное':'Удалено из избранного')}
+function toggleShelter(){shelterFavs.has('s1')?shelterFavs.delete('s1'):shelterFavs.add('s1');save('shelterFavs',[...shelterFavs]);render();toast(shelterFavs.has('s1')?'Приют сохранён':'Приют удалён из избранного')}
+function contactPet(id){selectedId=id;const p=allPets().find(x=>x.id===id);contactContext=p?`куратору питомца «${p.n}»`:'куратору';openPage('contact')}
+function contactNotice(id){selectedNoticeId=id;const n=allNotices().find(x=>x.id===id);contactContext=n?`по объявлению «${n.n}»`:'по объявлению';openPage('contact')}
+function contactShelter(){contactContext='приюту «Друг»';openPage('contact')}
+function sendContact(e){e.preventDefault();const who=$('#contactName').value.trim(),way=$('#contactWay').value.trim(),body=$('#contactText').value.trim();alerts.unshift({title:'Сообщение подготовлено',text:`${who} · ${contactContext}. Контакт: ${way}. ${body}`.slice(0,220),date:'Только что',img:'logo.png'});save('alerts',alerts);page='alerts';stack=[];render();toast('Сообщение сохранено')}
+async function readPhotos(files){const selected=[...files].slice(0,5);if(!selected.length)return;selectedPhotos=[];for(const file of selected){if(!file.type.startsWith('image/'))continue;const data=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)});selectedPhotos.push(await compressImage(data));}const el=$('#photoPreview');if(el)el.innerHTML=selectedPhotos.map(x=>`<img src="${x}" alt="Выбранное фото">`).join('');if(files.length>5)toast('Добавлены первые 5 фотографий')}
+function compressImage(data){return new Promise(resolve=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.onerror=()=>resolve(data);im.src=data})}
+function publish(e){e.preventDefault();const p={id:Date.now(),type:postType,n:$('#postName').value.trim(),kind:$('#postKind').value,age:$('#postAge').value.trim()||'Возраст не указан',city:$('#postCity').value.trim(),place:$('#postPlace').value.trim(),desc:$('#postDesc').value.trim(),photos:selectedPhotos.length?selectedPhotos:['dog_white.png'],img:'dog_white.png',status:'Активно'};p.img=p.photos[0];if(postType==='Ищет дом'){userPets.unshift(p);save('userPets',userPets);alerts.unshift({title:'Объявление создано',text:`«${p.n}» добавлено в ваши объявления`,date:'Только что',img:'logo.png'});save('alerts',alerts);tab('home');toast('Объявление добавлено')}else{userNotices.unshift(p);save('userNotices',userNotices);alerts.unshift({title:'Объявление создано',text:`«${p.n}» добавлено в раздел потерянных и найденных`,date:'Только что',img:'logo.png'});save('alerts',alerts);noticeFilter=postType;noticeQuery='';page='results';rootTab='home';stack=[];render();toast('Объявление добавлено')}selectedPhotos=[]}
+function removeMyAd(id){if(!confirm('Удалить это объявление?'))return;userPets=userPets.filter(p=>p.id!==id);userNotices=userNotices.filter(p=>p.id!==id);save('userPets',userPets);save('userNotices',userNotices);render();toast('Объявление удалено')}
+function clearAlerts(){alerts=[];save('alerts',alerts);render();toast('Уведомления очищены')}
+render();
+if(page==='home')updateHomeCards();
+</script>
+</body></html>
